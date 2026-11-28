@@ -337,11 +337,26 @@ Satu fase dianggap selesai bila:
 | Item | Status |
 |---|---|
 | Inisialisasi Git (branch `main`) + `.gitignore` + `.gitattributes` | Selesai — commit baseline `8c8ea51` |
-| Repository GitHub `username.github.io` + push | **Menunggu pemilik** (perlu username; `gh` CLI belum terpasang) |
+| Repository GitHub + push | Selesai — `rahielhafizh/rahielhfz`, branch `main` |
+| Keputusan URL situs | **Menunggu pemilik.** Nama repository `rahielhfz` menghasilkan *project site* di `https://rahielhafizh.github.io/rahielhfz/`, bukan root `https://rahielhafizh.github.io/`. Lihat catatan di bawah. |
 | Kuesioner [03-kebutuhan-konten.md](03-kebutuhan-konten.md) | **Menunggu pemilik** |
 | Keputusan bahasa situs | **Menunggu pemilik** (pertanyaan 1.8 di kuesioner) |
 | Pengukuran baseline di browser | Selesai (lihat di bawah) |
 | Skor Lighthouse | **Belum** — jalankan perintah di bawah, lalu isi tabelnya |
+
+### Catatan URL situs
+
+GitHub Pages menentukan alamat dari nama repository:
+
+| Pilihan | Alamat situs | Konsekuensi |
+|---|---|---|
+| A. Ganti nama repository menjadi `rahielhafizh.github.io` (Settings → General → Repository name) | `https://rahielhafizh.github.io/` | Alamat paling pendek dan bersih. `404.html` (`<base href="/">`) dan path relatif sudah cocok tanpa perubahan. Remote lokal perlu diperbarui (`git remote set-url`), meski GitHub juga mengalihkan nama lama. |
+| B. Tetap `rahielhfz` sebagai project site | `https://rahielhafizh.github.io/rahielhfz/` | `404.html:12` wajib diubah ke `<base href="/rahielhfz/">`; canonical/OG memakai URL dengan subpath; alamat lebih panjang untuk dibagikan. |
+| C. Tetap `rahielhfz` + domain kustom (mis. `rahielhfz.is-a.dev`) | domain kustom | Subpath hilang setelah domain aktif; butuh proses pendaftaran domain (lihat `DEPLOYMENT-GUIDE.md`). |
+
+Rekomendasi: **A** untuk sekarang. Jika nanti memakai domain kustom, domain tersebut bisa dipasang di repository yang sama.
+
+GitHub Pages belum diaktifkan. Sebaiknya diaktifkan **setelah Fase 1**, agar versi pertama yang publik sudah bebas dari data dummy. Catatan: jika repository bersifat publik, kode dan konten dummy saat ini sudah bisa dibaca di GitHub walaupun Pages belum aktif.
 
 ## Catatan audit awal (baseline, 28 November 2026)
 
