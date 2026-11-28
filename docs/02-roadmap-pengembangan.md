@@ -332,15 +332,51 @@ Satu fase dianggap selesai bila:
 - Tidak ada tautan rusak dan tidak ada placeholder di halaman yang di-deploy.
 - `README.md` dan dokumen di `docs/` diperbarui sesuai perubahan.
 
-## Catatan audit awal
+## Status Fase 0
 
-Diisi saat Fase 0.
+| Item | Status |
+|---|---|
+| Inisialisasi Git (branch `main`) + `.gitignore` + `.gitattributes` | Selesai — commit baseline `8c8ea51` |
+| Repository GitHub `username.github.io` + push | **Menunggu pemilik** (perlu username; `gh` CLI belum terpasang) |
+| Kuesioner [03-kebutuhan-konten.md](03-kebutuhan-konten.md) | **Menunggu pemilik** |
+| Keputusan bahasa situs | **Menunggu pemilik** (pertanyaan 1.8 di kuesioner) |
+| Pengukuran baseline di browser | Selesai (lihat di bawah) |
+| Skor Lighthouse | **Belum** — jalankan perintah di bawah, lalu isi tabelnya |
+
+## Catatan audit awal (baseline, 28 November 2026)
+
+Diukur di server lokal (`python -m http.server`) lewat browser bawaan, sebelum perubahan apa pun. Angka waktu di localhost tidak mewakili jaringan nyata; yang relevan adalah ukuran dan struktur.
+
+| Metrik | Mobile (375×812) | Desktop (1440×900) |
+|---|---|---|
+| Total transfer halaman | 1,86 MB | 1,86 MB |
+| — di antaranya `landscape.png` | 1,82 MB (97,7%) | sama |
+| HTML / CSS / JS | 27,8 KB / 11,2 KB / 3,5 KB | sama |
+| Navigasi section terlihat | **Tidak** (U2 terkonfirmasi) | Ya |
+| Tinggi halaman | 11.665 px ≈ **14,4 layar** | 8.022 px ≈ 8,9 layar |
+| Section terpanjang | Projects 4.026 px, Skills 1.826 px, Education 1.756 px | Projects 2.420 px |
+| Overflow horizontal | Tidak ada | Tidak ada |
+| Ukuran ikon sosial (target sentuh) | 24×24 px (di bawah 44 px) | 24×24 px |
+| Gambar tanpa alt | 0 | 0 |
+| Struktur heading | h1 nama → **h2 jabatan** → h2 section (A3 terkonfirmasi) | sama |
+
+Catatan visual: di desktop layout split, nav berindikator, dan spotlight tampil sesuai desain; di mobile tampilan bertumpuk rapi tetapi tanpa cara melompat antar-section. Foto profil terlihat jelas sebagai foto bangunan, bukan potret.
+
+Skor Lighthouse (isi setelah menjalankan perintah di bawah):
 
 | Metrik | Mobile | Desktop |
 |---|---|---|
-| Lighthouse Performance | – | – |
-| Lighthouse Accessibility | – | – |
-| Lighthouse Best Practices | – | – |
-| Lighthouse SEO | – | – |
+| Performance | – | – |
+| Accessibility | – | – |
+| Best Practices | – | – |
+| SEO | – | – |
 | LCP | – | – |
-| Total ukuran halaman | – | – |
+
+Cara mengukur (memakai Chrome yang sudah terpasang; jalankan `python -m http.server 8765` di terminal lain terlebih dahulu):
+
+```
+npx lighthouse http://localhost:8765 --form-factor=mobile --output=html --output-path=lighthouse-mobile.html
+npx lighthouse http://localhost:8765 --preset=desktop --output=html --output-path=lighthouse-desktop.html
+```
+
+File laporan `lighthouse-*.html` sudah diabaikan oleh `.gitignore`. Alternatif tanpa instalasi: Chrome DevTools → tab Lighthouse.
